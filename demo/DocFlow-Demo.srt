@@ -1,0 +1,27 @@
+1
+00:00:02,047 --> 00:00:32,239
+Welcome to DocFlow, a full-stack TypeScript, Next.js, and FastAPI unstructured-to-ERP invoice automation engine. Finance teams waste thousands of hours manually keying multi-page vendor PDFs and catching billing discrepancies against purchase orders. DocFlow combines Vision LLM and geometric PDF extraction, Redis caching, deterministic three-way purchase order validation, and idempotent REST ERP posting — verified above ninety-seven point four percent exact field accuracy.
+
+2
+00:00:32,844 --> 00:00:52,332
+Here is the three-pane Document AI Workbench. Let's ingest a real three-page, fourteen-line enterprise hardware invoice from Meridian Hardware. DocFlow extracts vendor metadata, PO references, and every line item across all three pages with confidence meters and interactive bounding-box overlays right over the rendered PDF pages.
+
+3
+00:00:53,140 --> 00:01:15,316
+Next, let's process a two-page freight invoice from Vanguard Logistics. DocFlow's deterministic three-way validator checks every extracted SKU against contracted Purchase Order terms and Goods Receipts — instantly catching a price variance on line three, where the vendor billed four hundred eighty-five dollars instead of the contracted four hundred twenty, blocking unverified posting to the ERP.
+
+4
+00:01:16,125 --> 00:01:30,117
+An AP analyst can inspect the variance and reconcile it in one click using Match PO — automatically aligning the unit price to the contracted purchase order, recording an inline edit audit log, and upgrading the invoice gate to Verified Ready.
+
+5
+00:01:30,844 --> 00:01:53,740
+Now we click Push Verified Entry to ERP. DocFlow executes a live idempotent HTTP POST request to the target ERP REST API, receiving an HTTP 201 Created response and an official Journal Entry ID. In the ERP REST Inspector tab, engineers can audit the exact JSON request, response headers, and updated accounts payable ledger.
+
+6
+00:01:54,562 --> 00:02:14,770
+Finally, let's run the live Multi-Page Extraction Benchmark with zero caching across eight real multi-page vendor and stress-test PDFs. DocFlow parses seventeen pages and three hundred sixty-six ground-truth fields, achieving ninety-eight point zero nine percent exact field accuracy — surpassing our ninety-seven point four percent production bar.
+
+7
+00:02:15,703 --> 00:02:25,975
+That is DocFlow — taking messy multi-page vendor PDFs cleanly through Vision extraction, three-way PO reconciliation, and verified ERP REST API posting.

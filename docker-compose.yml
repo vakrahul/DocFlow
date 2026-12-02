@@ -1,0 +1,46 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: docflow-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: docflow-backend
+    ports:
+      - "8003:8003"
+    environment:
+      - BACKEND_HOST=0.0.0.0
+      - BACKEND_PORT=8003
+      - REDIS_URL=redis://redis:6379/0
+      - SIMULATION_MODE=${SIMULATION_MODE:-auto}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - ERP_API_URL=${ERP_API_URL:-}
+      - ERP_API_KEY=${ERP_API_KEY:-docflow-erp-sandbox-key-2026}
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://127.0.0.1:8003
+    container_name: docflow-frontend
+    ports:
+      - "3003:3003"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://127.0.0.1:8003
+    depends_on:
+      - backend
