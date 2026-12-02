@@ -2,6 +2,10 @@
 
 Full-stack Document AI & AP Automation workbench that extracts structured fields from real multi-page vendor PDFs using **Vision LLMs (GPT-4o Vision / Gemini 2.5 Flash Vision) + PyPDF geometric layout verification**, performs deterministic **3-Way Purchase Order matching (Invoice ↔ PO ↔ Goods Receipt)**, caches extraction results in **Redis** (with automatic in-memory TTL fallback), and posts verified vendor bills to an **ERP via REST APIs** (`HTTP 201 Created`).
 
+![DocFlow AP Studio Workbench](demo/03-docflow-thumb.png)
+
+> **Narrated Demo Walkthrough:** Watch [`demo/DocFlow-Demo.mp4`](demo/DocFlow-Demo.mp4) (`2m 27s`, 1440×900 with voiceover) · Subtitles: [`demo/DocFlow-Demo.srt`](demo/DocFlow-Demo.srt) · Transcript: [`demo/DocFlow-Demo-script.txt`](demo/DocFlow-Demo-script.txt)
+
 ## Highlights & Capabilities
 
 - **Real Multi-Page Vendor PDF Pipeline**: Generates and parses 5 realistic 2–3 page enterprise vendor invoice PDFs (`ReportLab` + `pypdf` + `pypdfium2`), plus supports arbitrary multipart PDF drag-and-drop uploads.
